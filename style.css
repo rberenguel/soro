@@ -1,0 +1,246 @@
+:root {
+        --base03: #001111;
+        --base02: #073642;
+        --base01: #586e75;
+        --base00: #657b83;
+        --base0: #839496;
+        --base1: #93a1a1;
+        --yellow: #b58900;
+        --orange: #cb4b16;
+        --red: #dc322f;
+        --magenta: #d33682;
+        --violet: #6c71c4;
+        --blue: #268bd2;
+        --cyan: #2aa198;
+        --green: #859900;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--base03);
+        color: var(--base0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #orientation-lock {
+        display: none;
+      }
+      #app-container {
+        width: 100%;
+        height: 100vh; /* Make container fill the viewport height */
+        max-width: 900px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px; /* Adjusted gap */
+        padding: 10px;
+        box-sizing: border-box;
+      }
+      #top-bar {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0; /* Prevent top bar from shrinking */
+      }
+      #controls {
+        display: flex;
+        gap: 15px;
+      }
+      .control-button {
+        background-color: transparent;
+        border: 1px solid var(--orange);
+        color: var(--orange);
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #display-area {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        flex-grow: 1;
+        padding-right: 10px;
+      }
+      #problem-display {
+        font-family: "Inter", sans-serif;
+        font-size: 0.9rem;
+        color: var(--cyan);
+        min-height: 1.2em;
+      }
+      #display-value {
+        font-family: "Orbitron", monospace;
+        font-size: 2rem;
+        color: var(--yellow);
+        text-align: right;
+        transition: color 0.2s;
+      }
+      #display-value.correct {
+        color: var(--green);
+      }
+      #soroban {
+        display: flex;
+        justify-content: space-evenly; /* Add this line */
+        background-color: var(--base02);
+        padding: 10px 5px;
+        border-radius: 8px;
+        border: 1px solid var(--base01);
+        width: 100%;
+        flex-grow: 1; 
+        min-height: 0;
+      }
+      .rod {
+        margin: 0 1vmin; /* Reduced margin to allow wider rods */
+        position: relative;
+        width: 10vmin;   /* Widen the rod */
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .rod::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+        width: 4px;
+        height: 100%;
+        background-color: var(--base01);
+        border-radius: 2px;
+        z-index: 0;
+      }
+      .heaven-beads,
+      .earth-beads {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 2;
+        flex-grow: 1; /* Add: Makes bead containers fill vertical space */
+        justify-content: space-evenly; /* Add: Distributes beads evenly */
+      }
+      .heaven-beads {
+        margin-bottom: 1vmin; /* Relative margin */
+      }
+      .earth-beads {
+        margin-top: 4vmin; /* Relative margin */
+      }
+      .reckoning-bar {
+        width: 110%;
+        height: 2px;
+        background-color: var(--base01);
+        z-index: 1;
+        flex-shrink: 0; /* Prevent bar from shrinking */
+      }
+      .bead {
+        width: 9vmin;  /* Increase bead size */
+        height: 9vmin; /* Increase bead size */
+        max-width: 55px;
+        max-height: 55px;
+        background-color: var(--blue);
+        border-radius: 50%;
+        cursor: pointer;
+        transition:
+          transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+          background-color 0.2s;
+        border: 2px solid var(--base02);
+        box-sizing: border-box;
+        flex-shrink: 0;
+      }
+      .bead.active {
+        background-color: var(--magenta);
+      }
+      .heaven-bead.lesson-selected {
+        background-color: var(--orange);
+      }
+      .heaven-bead.active {
+        transform: translateY(7.0vmin); /* Reduced from 10vmin */
+      }
+      .earth-beads .bead.active {
+        transform: translateY(-7.0vmin); /* Reduced from -10vmin */
+      }
+      #info-modal {
+        display: none;
+        position: fixed;
+        z-index: 101;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 17, 17, 0.8);
+        justify-content: center;
+        align-items: center;
+      }
+      .modal-content {
+        background-color: var(--base02);
+        border: 1px solid var(--orange);
+        border-radius: 8px;
+        padding: 25px;
+        width: 80%;
+        max-width: 600px;
+        max-height: 75vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .modal-title {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.2rem;
+        color: var(--yellow);
+      }
+      .close-button {
+        font-size: 2rem;
+        color: var(--base1);
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+      .modal-body {
+        font-family: "Inter", sans-serif;
+        color: var(--base1);
+        line-height: 1.6;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--orange) var(--base02);
+      }
+      .modal-body::-webkit-scrollbar {
+        width: 8px;
+      }
+      .modal-body::-webkit-scrollbar-track {
+        background: var(--base02);
+      }
+      .modal-body::-webkit-scrollbar-thumb {
+        background-color: var(--orange);
+        border-radius: 4px;
+      }
+      @media (orientation: portrait) {
+        #orientation-lock {
+          display: flex;
+        }
+        #app-container {
+          display: none;
+        }
+      }
